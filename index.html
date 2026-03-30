@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinod Shah & Co | Luton Accountants | Chartered Management Accountants</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Colors */
+            --navy: #1a2e4a;
+            --white: #ffffff;
+            --light-grey: #f4f4f4;
+            --teal: #1a7a6e;
+            --text-dark: #333333;
+            --text-light: #555555;
+            --border-color: #e0e0e0;
+
+            /* Typography */
+            --font-main: 'Inter', sans-serif;
+
+            /* Spacing */
+            --section-padding: 80px 20px;
+            --max-width: 1200px;
+
+            /* Styles */
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+        }
+
+        /* Base Reset */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: var(--border-radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .btn-navy {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-navy:hover {
+            background-color: #122136;
+        }
+
+        .btn-teal {
+            background-color: var(--teal);
+            color: var(--white);
+        }
+
+        .btn-teal:hover {
+            background-color: #125e54;
+        }
+
+        /* SECTION: Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        /* SECTION: Hero */
+        .hero {
+            background-color: var(--light-grey);
+            padding: var(--section-padding);
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            gap: 64px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: 32px;
+        }
+
+        .hero-trust {
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .hero-image-wrapper {
+            flex: 1;
+        }
+
+        .hero-img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        /* SECTION: Services */
+        .services {
+            background-color: var(--white);
+            padding: var(--section-padding);
+        }
+
+        .section-headline {
+            text-align: center;
+            font-size: 2.25rem;
+            color: var(--navy);
+            margin-bottom: 56px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .service-card {
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+        .service-icon {
+            margin-bottom: 20px;
+            display: inline-block;
+            color: var(--teal);
+        }
+
+        /* SECTION: About */
+        .about {
+            background-color: var(--light-grey);
+            padding: var(--section-padding);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        /* SECTION: Footer */
+        footer {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 64px 20px 32px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-container {
+                flex-direction: column;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        /* Tax & Compliance Section */
+        .tax-compliance-section {
+            background-color: #edf4f6;
+            padding: 80px 0;
+        }
+
+        .tax-compliance-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .tax-compliance-image img {
+            width: 100%;
+            height: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .tax-compliance-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tax-compliance-heading {
+            font-size: 2.75rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: #1a3a5c;
+            margin: 0;
+        }
+
+        .tax-compliance-body {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #4a5568;
+            margin: 0;
+            max-width: 400px;
+        }
+
+        .tax-compliance-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .tax-compliance-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            color: #2d3748;
+        }
+
+        .tax-compliance-check {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: #2a7f8f;
+        }
+
+        .tax-compliance-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 14px 28px;
+            background-color: #2a7f8f;
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            align-self: flex-start;
+            transition: background-color 0.2s ease;
+        }
+
+        .tax-compliance-btn:hover {
+            background-color: #1f6370;
+        }
+
+        @media (max-width: 768px) {
+            .tax-compliance-inner {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                padding: 0 20px;
+            }
+
+            .tax-compliance-section {
+                padding: 56px 0;
+            }
+
+            .tax-compliance-heading {
+                font-size: 2rem;
+            }
+
+            .tax-compliance-image img {
+                max-height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Vinod Shah & Co</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#tax">Tax</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="btn btn-navy" style="color: white;">Request a Callback</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECTION: Hero -->
+        <section id="home" class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div
+                        style="background: var(--navy); color: white; display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 16px;">
+                        Luton's Trusted Chartered Management Accountants</div>
+                    <h1>We're here to help in a friendly environment...</h1>
+                    <p>Chartered Management Accountants based in Luton with over 20 years of experience. Personal, proactive, and professional service for your business.</p>
+                    <a href="#contact" class="btn btn-teal">Get a Free Consultation</a>
+                    <div class="hero-trust">
+                        <span style="color: #f6ad55;">★★★★★</span>
+                        <span>5.0 ★ Rated on Google</span>
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <img src="pexels-shootsaga-31851560.jpg" alt="Vinod Shah & Co team in Luton"
+                        style="width: 100%; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);"
+                        onerror="this.src='https://placehold.co/800x600/1a7a6e/white?text=Vinod+Shah+%26+Co'">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Services -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-headline">Everything your business needs, under one roof</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 9L12 3L21 9L12 15L3 9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5 12V18L12 21L19 18V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 15V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 11L12 13L16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Accounts & Tax Returns</h3>
+                        <p>Accounts, management accounts, self assessment tax returns, and HMRC compliance handled with precision.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 11L2 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 11L22 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Bookkeeping & VAT</h3>
+                        <p>Full bookkeeping services, VAT returns, and payroll management for businesses of all sizes.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 21V19C20 16.8 18.2 15 16 15H8C5.8 15 4 16.8 4 19V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 11V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 13H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Business Start Up Advice</h3>
+                        <p>Practical guidance for new businesses — from structure to tax planning and compliance.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2V4M12 20V22M4 12H2M6.5 6.5L5 5M17.5 6.5L19 5M6.5 17.5L5 19M17.5 17.5L19 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22 12H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Business Advisory</h3>
+                        <p>Strategic advice to help you improve your business and personal wealth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: About -->
+        <section id="about" class="about">
+            <div class="container about-grid">
+                <div>
+                    <img src="about-team.jpg" alt="Vinod Shah & Co professional accounting team"
+                        style="width: 100%; height: 400px; object-fit: cover; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);"
+                        onerror="this.src='https://placehold.co/700x500/1a7a6e/white?text=Vinod+Shah+%26+Co'">
+                </div>
+                <div>
+                    <h2 style="font-size: 2.25rem; color: var(--navy); margin-bottom: 24px;">A firm that genuinely cares about your success</h2>
+                    <p>Vinod Shah & Co is a professional accountancy practice based in Luton within a prime location. Clients consist of sole traders, partnership businesses, private limited companies, charities and clubs.</p>
+                    <p>We promise on giving a very personal service, with attention to detail supported by a wide range of expertise. No question or issue is too small — we're here to help in a friendly environment.</p>
+                    <ul style="list-style: none; margin-top: 24px;">
+                        <li style="margin-bottom: 12px; font-weight: 500;">✓ Chartered Management Accountants</li>
+                        <li style="margin-bottom: 12px; font-weight: 500;">✓ Personal, friendly service</li>
+                        <li style="margin-bottom: 12px; font-weight: 500;">✓ Over 20 years of experience</li>
+                        <li style="margin-bottom: 12px; font-weight: 500;">✓ Wide range of business sectors</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAX & COMPLIANCE SECTION -->
+        <section id="tax" class="tax-compliance-section">
+            <div class="tax-compliance-inner">
+                <div class="tax-compliance-content">
+                    <h2 class="tax-compliance-heading">Tax &amp; Compliance</h2>
+                    <p class="tax-compliance-body">
+                        Reliable tax and regulatory support to reduce risk and ensure peace of mind.
+                    </p>
+                    <ul class="tax-compliance-list">
+                        <li>
+                            <svg class="tax-compliance-check" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M3 8.5L6.5 12L13 5" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            Self Assessment Tax Returns
+                        </li>
+                        <li>
+                            <svg class="tax-compliance-check" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M3 8.5L6.5 12L13 5" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            HMRC Compliance & Investigations
+                        </li>
+                        <li>
+                            <svg class="tax-compliance-check" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M3 8.5L6.5 12L13 5" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            Corporation Tax & VAT Returns
+                        </li>
+                    </ul>
+                    <a href="#contact" class="tax-compliance-btn">Get Advice &#8599;</a>
+                </div>
+
+                <div class="tax-compliance-image">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80"
+                        alt="Tax documents and calculator" loading="lazy" />
+                </div>
+            </div>
+        </section>
+        <!-- END TAX & COMPLIANCE SECTION -->
+
+        <!-- SECTION: Testimonials -->
+        <section id="testimonials" style="padding: 80px 20px; background: white;">
+            <div class="container">
+                <h2 class="section-headline">What our clients say</h2>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+                    <div style="padding: 32px; border: 1px solid var(--border-color); border-radius: 12px;">
+                        <p>⭐⭐⭐⭐⭐</p>
+                        <p style="font-style: italic; margin: 16px 0;">"Vinod Shah & Co were appointed accountants of Luton Town & Indians Cricket Club and have been instrumental in setting up financial procedures. We would have no hesitation in recommending their first class service."</p>
+                        <strong>John Howells, President & Honorary Treasurer</strong>
+                    </div>
+                    <div style="padding: 32px; border: 1px solid var(--border-color); border-radius: 12px;">
+                        <p>⭐⭐⭐⭐⭐</p>
+                        <p style="font-style: italic; margin: 16px 0;">"Vinod Shah & Co have been our accountants since 2005. Very pleased with the professional service and high quality advice. Vinod Shah himself will always make time to see us."</p>
+                        <strong>Mr Pal, Business Owner</strong>
+                    </div>
+                    <div style="padding: 32px; border: 1px solid var(--border-color); border-radius: 12px;">
+                        <p>⭐⭐⭐⭐⭐</p>
+                        <p style="font-style: italic; margin: 16px 0;">"Vinod Shah & Co are more than just your basic accountants — proactive, professional and efficient. No question or issue is too small. If you are looking for a proactive partner, they are the firm for you."</p>
+                        <strong>Manisha Patel, Managing Director, Bloom Letchworth</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: CTA -->
+        <section style="background: var(--navy); color: white; text-align: center; padding: 80px 20px;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Ready to work with Luton's trusted accountants?</h2>
+                <p style="margin-bottom: 32px; opacity: 0.9;">Book a free, no-obligation consultation with our experts today.</p>
+                <div style="display: flex; gap: 20px; justify-content: center;">
+                    <a href="#contact" class="btn" style="background: white; color: var(--navy);">Request a Callback</a>
+                    <a href="#contact" class="btn btn-teal">Send Us a Message</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Contact -->
+        <section id="contact" style="padding: 80px 20px; background: var(--light-grey);">
+            <div class="container"
+                style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: center;">
+                <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: var(--shadow-subtle);">
+                    <form onsubmit="event.preventDefault(); alert('Thank you! Vinod Shah & Co will be in touch soon.');">
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+                            <input type="text"
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email</label>
+                            <input type="email"
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Phone</label>
+                            <input type="tel"
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">How can we help?</label>
+                            <select
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+                                <option>Tax Returns</option>
+                                <option>Bookkeeping</option>
+                                <option>Payroll</option>
+                                <option>Business Advisory</option>
+                                <option>Start Up Advice</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Message</label>
+                            <textarea
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; height: 120px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-navy" style="width: 100%;">Send Enquiry</button>
+                    </form>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 32px; text-align: center;">
+                    <div>
+                        <strong>📞 01582 490285</strong>
+                        <p>07525 399433</p>
+                        <p>info@vinodshah.co.uk</p>
+                    </div>
+                    <div>
+                        <strong>📍 Unity House, 154 Marsh Road, Luton</strong>
+                        <p>Bedfordshire, LU3 2QL</p>
+                        <p>Office hours: Mon–Fri, 9am–5:30pm</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <p>&copy; 2026 Vinod Shah & Co. All rights reserved.</p>
+            <div style="display: flex; gap: 24px;">
+                <a href="#" style="color: #a0aec0;">Privacy Policy</a>
+                <a href="#" style="color: #a0aec0;">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
